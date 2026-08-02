@@ -1,0 +1,60 @@
+{
+  "n_total": 24000,
+  "n_per_arm": 11900,
+  "power": {
+    "primary_mde": "5% relative reduction in handle time",
+    "primary_n_per_arm": 1026,
+    "guardrail_mde": "2pp drop in CSAT (70% -> 68%)",
+    "guardrail_n_per_arm": 8393,
+    "binding_n_per_arm": 8393
+  },
+  "primary": {
+    "metric": "handle_time_min",
+    "control_mean": 10.422,
+    "treatment_mean": 8.574,
+    "abs_change": -1.848,
+    "rel_change_pct": -17.7,
+    "t_stat": -33.37,
+    "p_value": 2.1097990830754527e-238,
+    "cohens_d": -0.431,
+    "significant": true
+  },
+  "guardrails": {
+    "csat": {
+      "metric": "satisfied",
+      "control_rate": 0.6937,
+      "treatment_rate": 0.6622,
+      "abs_change_pp": -3.15,
+      "p_value": 1.832580191553262e-07,
+      "significant": true
+    },
+    "reopen": {
+      "metric": "reopened_72h",
+      "control_rate": 0.1177,
+      "treatment_rate": 0.1326,
+      "abs_change_pp": 1.49,
+      "p_value": 0.0004832400246878536,
+      "significant": true
+    }
+  },
+  "segmentation": {
+    "safety": {
+      "n": 2808,
+      "csat_abs_change_pp": -14.04,
+      "p_value": 1.3722443858370017e-14,
+      "significant": true
+    },
+    "non_safety": {
+      "n": 21192,
+      "csat_abs_change_pp": -1.7,
+      "p_value": 0.007811879444705277,
+      "significant": true
+    }
+  },
+  "decision": {
+    "primary_win": true,
+    "guardrail_harm": true,
+    "harm_concentrated_in_safety": true,
+    "recommendation": "CONDITIONAL ROLLOUT \u2014 ship for non-safety tickets (clear handle-time win, no material CSAT harm); exclude safety tickets, where CSAT drops significantly. Re-test safety with a human-review step."
+  }
+}
